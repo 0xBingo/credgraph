@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "provider": "synthetic",
+  "snapshot": "rotation-snapshot.yaml",
+  "repositories": [
+    {
+      "name": "credgraph-demo/blog",
+      "path": "repos/rotation"
+    }
+  ],
+  "credentials": [
+    {
+      "id": "infra-rotatable",
+      "kind": "synthetic",
+      "issuer": "github",
+      "purpose": "trigger-infrastructure"
+    }
+  ],
+  "bindings": [
+    {
+      "repository": "credgraph-demo/blog",
+      "secret": "REPO_INFRA_TOKEN",
+      "credential": "infra-rotatable"
+    }
+  ],
+  "policy": {
+    "allowed_targets": [
+      "credgraph-demo/infra"
+    ],
+    "controller_credential": "credgraph-controller",
+    "max_evidence_age_hours": 24,
+    "expiry_warning_days": 14,
+    "allowed_secret_locations": [
+      "credgraph-demo/blog/secret/REPO_INFRA_TOKEN"
+    ]
+  }
+}

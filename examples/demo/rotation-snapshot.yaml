@@ -1,0 +1,28 @@
+{
+  "complete": true,
+  "secrets": [
+    {
+      "location": "credgraph-demo/blog/secret/REPO_INFRA_TOKEN",
+      "present": true,
+      "at": "2026-12-30T12:00:00Z"
+    }
+  ],
+  "credentials": [
+    {
+      "credential": "infra-rotatable",
+      "verified_at": "2026-12-30T12:00:00Z",
+      "validity": "valid",
+      "grants_known": true,
+      "expires_at": "2027-03-30T12:00:00Z",
+      "grants": [
+        {
+          "target": "credgraph-demo/infra",
+          "name": "contents",
+          "level": "write"
+        }
+      ]
+    }
+  ],
+  "packages": [],
+  "usage": []
+}

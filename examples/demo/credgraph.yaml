@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "provider": "synthetic",
+  "snapshot": "snapshot.yaml",
+  "repositories": [
+    {
+      "name": "credgraph-demo/blog",
+      "path": "repos/blog"
+    },
+    {
+      "name": "credgraph-demo/infra",
+      "path": "repos/infra"
+    }
+  ],
+  "credentials": [
+    {
+      "id": "infra-broad",
+      "kind": "pat",
+      "issuer": "github",
+      "purpose": "trigger-infrastructure"
+    },
+    {
+      "id": "infra-invalid",
+      "kind": "pat",
+      "issuer": "github",
+      "purpose": "trigger-infrastructure"
+    },
+    {
+      "id": "infra-expired",
+      "kind": "pat",
+      "issuer": "github",
+      "purpose": "trigger-infrastructure"
+    },
+    {
+      "id": "infra-missing",
+      "kind": "pat",
+      "issuer": "github",
+      "purpose": "trigger-infrastructure"
+    },
+    {
+      "id": "infra-narrow",
+      "kind": "pat",
+      "issuer": "github",
+      "purpose": "trigger-infrastructure"
+    },
+    {
+      "id": "infra-good",
+      "kind": "github_app",
+      "issuer": "github",
+      "purpose": "trigger-infrastructure"
+    },
+    {
+      "id": "infra-expiring",
+      "kind": "pat",
+      "issuer": "github",
+      "purpose": "trigger-infrastructure"
+    },
+    {
+      "id": "infra-publisher",
+      "kind": "github_token",
+      "issuer": "github",
+      "purpose": "publish-ghcr"
+    },
+    {
+      "id": "dormant",
+      "kind": "pat",
+      "issuer": "github",
+      "purpose": "legacy-integration"
+    }
+  ],
+  "bindings": [
+    {
+      "repository": "credgraph-demo/blog",
+      "secret": "REPO_INFRA_TOKEN",
+      "credential": "infra-broad"
+    },
+    {
+      "repository": "credgraph-demo/blog",
+      "secret": "BAD_PAT",
+      "credential": "infra-invalid"
+    },
+    {
+      "repository": "credgraph-demo/blog",
+      "secret": "EXPIRED_TOKEN",
+      "credential": "infra-expired"
+    },
+    {
+      "repository": "credgraph-demo/blog",
+      "secret": "MISSING_TOKEN",
+      "credential": "infra-missing"
+    },
+    {
+      "repository": "credgraph-demo/blog",
+      "secret": "NARROW_TOKEN",
+      "credential": "infra-narrow"
+    },
+    {
+      "repository": "credgraph-demo/blog",
+      "secret": "WORKING_TOKEN",
+      "credential": "infra-good"
+    },
+    {
+      "repository": "credgraph-demo/blog",
+      "secret": "EXPIRING_TOKEN",
+      "credential": "infra-expiring"
+    },
+    {
+      "repository": "credgraph-demo/infra",
+      "secret": "GITHUB_TOKEN",
+      "credential": "infra-publisher"
+    }
+  ],
+  "policy": {
+    "allowed_targets": [
+      "credgraph-demo/infra",
+      "ghcr.io/credgraph-demo/site",
+      "credgraph-demo/organization"
+    ],
+    "controller_credential": "credgraph-controller",
+    "max_evidence_age_hours": 24,
+    "expiry_warning_days": 14,
+    "allowed_secret_locations": [
+      "credgraph-demo/blog/secret/REPO_INFRA_TOKEN",
+      "credgraph-demo/blog/secret/BAD_PAT",
+      "credgraph-demo/blog/secret/EXPIRED_TOKEN",
+      "credgraph-demo/blog/secret/MISSING_TOKEN",
+      "credgraph-demo/blog/secret/NARROW_TOKEN",
+      "credgraph-demo/blog/secret/WORKING_TOKEN",
+      "credgraph-demo/blog/secret/EXPIRING_TOKEN"
+    ]
+  }
+}

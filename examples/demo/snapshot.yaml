@@ -1,0 +1,203 @@
+{
+  "complete": true,
+  "secrets": [
+    {
+      "location": "credgraph-demo/blog/secret/REPO_INFRA_TOKEN",
+      "present": true,
+      "at": "2026-12-30T12:00:00Z"
+    },
+    {
+      "location": "credgraph-demo/blog/secret/BAD_PAT",
+      "present": true,
+      "at": "2026-12-30T12:00:00Z"
+    },
+    {
+      "location": "credgraph-demo/blog/secret/EXPIRED_TOKEN",
+      "present": true,
+      "at": "2026-12-30T12:00:00Z"
+    },
+    {
+      "location": "credgraph-demo/blog/secret/MISSING_TOKEN",
+      "present": false,
+      "at": "2026-12-30T12:00:00Z"
+    },
+    {
+      "location": "credgraph-demo/blog/secret/NARROW_TOKEN",
+      "present": true,
+      "at": "2026-12-30T12:00:00Z"
+    },
+    {
+      "location": "credgraph-demo/blog/secret/WORKING_TOKEN",
+      "present": true,
+      "at": "2026-12-30T12:00:00Z"
+    },
+    {
+      "location": "credgraph-demo/blog/secret/EXPIRING_TOKEN",
+      "present": true,
+      "at": "2026-12-30T12:00:00Z"
+    },
+    {
+      "location": "credgraph-demo/blog/secret/UNREGISTERED_TOKEN",
+      "present": true,
+      "at": "2026-12-30T12:00:00Z"
+    }
+  ],
+  "credentials": [
+    {
+      "credential": "infra-broad",
+      "verified_at": "2026-12-30T12:00:00Z",
+      "validity": "valid",
+      "grants_known": true,
+      "grants": [
+        {
+          "target": "credgraph-demo/infra",
+          "name": "contents",
+          "level": "write"
+        },
+        {
+          "target": "credgraph-demo/organization",
+          "name": "members",
+          "level": "admin"
+        }
+      ],
+      "expires_at": "2027-03-30T12:00:00Z"
+    },
+    {
+      "credential": "infra-invalid",
+      "verified_at": "2026-12-30T12:00:00Z",
+      "validity": "invalid",
+      "grants_known": true,
+      "grants": [
+        {
+          "target": "credgraph-demo/infra",
+          "name": "contents",
+          "level": "write"
+        }
+      ],
+      "expires_at": "2027-03-30T12:00:00Z"
+    },
+    {
+      "credential": "infra-expired",
+      "verified_at": "2026-12-30T12:00:00Z",
+      "validity": "valid",
+      "grants_known": true,
+      "grants": [
+        {
+          "target": "credgraph-demo/infra",
+          "name": "contents",
+          "level": "write"
+        }
+      ],
+      "expires_at": "2026-12-29T12:00:00Z"
+    },
+    {
+      "credential": "infra-missing",
+      "verified_at": "2026-12-30T12:00:00Z",
+      "validity": "valid",
+      "grants_known": true,
+      "grants": [
+        {
+          "target": "credgraph-demo/infra",
+          "name": "contents",
+          "level": "write"
+        }
+      ],
+      "expires_at": "2027-03-30T12:00:00Z"
+    },
+    {
+      "credential": "infra-narrow",
+      "verified_at": "2026-12-30T12:00:00Z",
+      "validity": "valid",
+      "grants_known": true,
+      "grants": [
+        {
+          "target": "credgraph-demo/infra",
+          "name": "contents",
+          "level": "read"
+        }
+      ],
+      "expires_at": "2027-03-30T12:00:00Z"
+    },
+    {
+      "credential": "infra-good",
+      "verified_at": "2026-12-30T12:00:00Z",
+      "validity": "valid",
+      "grants_known": true,
+      "grants": [
+        {
+          "target": "credgraph-demo/infra",
+          "name": "contents",
+          "level": "write"
+        }
+      ],
+      "expires_at": "2027-03-30T12:00:00Z"
+    },
+    {
+      "credential": "infra-expiring",
+      "verified_at": "2026-12-30T12:00:00Z",
+      "validity": "valid",
+      "grants_known": true,
+      "grants": [
+        {
+          "target": "credgraph-demo/infra",
+          "name": "contents",
+          "level": "write"
+        }
+      ],
+      "expires_at": "2027-01-03T12:00:00Z"
+    },
+    {
+      "credential": "infra-publisher",
+      "verified_at": "2026-12-30T12:00:00Z",
+      "validity": "valid",
+      "grants_known": true,
+      "grants": [
+        {
+          "target": "credgraph-demo/infra",
+          "name": "packages",
+          "level": "write"
+        }
+      ],
+      "expires_at": "2027-03-30T12:00:00Z"
+    },
+    {
+      "credential": "dormant",
+      "verified_at": "2026-12-30T12:00:00Z",
+      "validity": "valid",
+      "grants_known": true,
+      "grants": [
+        {
+          "target": "credgraph-demo/infra",
+          "name": "contents",
+          "level": "write"
+        }
+      ],
+      "expires_at": "2027-03-30T12:00:00Z",
+      "last_used_at": "2026-09-01T12:00:00Z"
+    }
+  ],
+  "packages": [
+    {
+      "target": "ghcr.io/credgraph-demo/site",
+      "repository": "credgraph-demo/infra",
+      "allowed": false,
+      "at": "2026-12-30T12:00:00Z"
+    }
+  ],
+  "usage": [
+    {
+      "credential": "infra-invalid",
+      "action": "repository_dispatch",
+      "target": "credgraph-demo/infra",
+      "result": "invalid_credential",
+      "at": "2026-12-30T12:00:00Z"
+    },
+    {
+      "credential": "infra-publisher",
+      "action": "ghcr_push",
+      "target": "ghcr.io/credgraph-demo/site",
+      "result": "package_access_denied",
+      "at": "2026-12-30T12:00:00Z"
+    }
+  ]
+}

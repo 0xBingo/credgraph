@@ -1,0 +1,4 @@
+/bin/
+/.credgraph/
+*.test
+coverage.out

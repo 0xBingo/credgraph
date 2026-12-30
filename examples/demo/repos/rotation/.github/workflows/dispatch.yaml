@@ -1,0 +1,11 @@
+name: Synthetic rotation consumer
+on: workflow_dispatch
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.REPO_INFRA_TOKEN }}
+          repository: credgraph-demo/infra
+          event-type: rebuild-blog

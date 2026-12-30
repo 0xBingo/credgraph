@@ -1,0 +1,78 @@
+name: Credential fixtures
+on: workflow_dispatch
+jobs:
+  repo-infra-token:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.REPO_INFRA_TOKEN }}
+          repository: credgraph-demo/infra
+          event-type: rebuild-blog
+  bad-pat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.BAD_PAT }}
+          repository: credgraph-demo/infra
+          event-type: rebuild-blog
+  expired-token:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.EXPIRED_TOKEN }}
+          repository: credgraph-demo/infra
+          event-type: rebuild-blog
+  missing-token:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.MISSING_TOKEN }}
+          repository: credgraph-demo/infra
+          event-type: rebuild-blog
+  narrow-token:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.NARROW_TOKEN }}
+          repository: credgraph-demo/infra
+          event-type: rebuild-blog
+  working-token:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.WORKING_TOKEN }}
+          repository: credgraph-demo/infra
+          event-type: rebuild-blog
+  expiring-token:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.EXPIRING_TOKEN }}
+          repository: credgraph-demo/infra
+          event-type: rebuild-blog
+  unregistered-token:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.UNREGISTERED_TOKEN }}
+          repository: credgraph-demo/infra
+          event-type: rebuild-blog
+  dynamic:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ secrets[inputs.secret_name] }}"
+  reusable:
+    uses: ./.github/workflows/reusable.yaml
+    secrets:
+      INFRA_TOKEN: ${{ secrets.REPO_INFRA_TOKEN }}
+  remote:
+    uses: credgraph-demo/shared/.github/workflows/build.yml@main
+    secrets: inherit
