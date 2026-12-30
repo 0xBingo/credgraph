@@ -1,4 +1,4 @@
-module github.com/credgraph/credgraph
+module github.com/0xBingo/credgraph
 
 go 1.23.0
 

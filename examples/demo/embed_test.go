@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/credgraph/credgraph/examples/demo"
-	"github.com/credgraph/credgraph/internal/credgraph"
+	"github.com/0xBingo/credgraph/examples/demo"
+	"github.com/0xBingo/credgraph/internal/credgraph"
 )
 
 func TestFreshDemoPreservesFailuresAndDoesNotOverwrite(t *testing.T) {

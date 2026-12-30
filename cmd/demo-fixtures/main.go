@@ -7,7 +7,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/credgraph/credgraph/examples/demo"
+	"github.com/0xBingo/credgraph/examples/demo"
 )
 
 func main() {

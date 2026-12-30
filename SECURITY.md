@@ -36,7 +36,6 @@
   when the transaction exits. Go/OS memory lifetime is not a vault-grade zeroing
   guarantee. No real credential generation/distribution is implemented.
 
-Report security issues privately to the maintainers through the repository's
-security advisory channel once hosted. Do not include real tokens or values in
-issues, reproductions or pull requests. No hosted repository has been configured
-by this local MVP.
+Report security issues privately to the maintainers before disclosing details.
+Use the repository's private vulnerability reporting channel when available.
+Do not include real tokens or values in issues, reproductions or pull requests.

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/credgraph/credgraph/internal/credgraph"
+	"github.com/0xBingo/credgraph/internal/credgraph"
 	"gopkg.in/yaml.v3"
 )
 

@@ -6,7 +6,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/credgraph/credgraph/internal/credgraph"
+	"github.com/0xBingo/credgraph/internal/credgraph"
 )
 
 func main() {

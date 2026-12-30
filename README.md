@@ -15,6 +15,9 @@ were written before implementation.
 Requires Go 1.23 or newer. `jq` is used below only to extract the plan digest.
 
 ```sh
+git clone https://github.com/0xBingo/credgraph.git
+cd credgraph
+
 go test -race ./...
 go build -o bin/credgraph ./cmd/credgraph
 go run ./cmd/demo-fixtures --out /tmp/credgraph-demo
